@@ -1,5 +1,6 @@
 import React from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../../auth/AuthContext';
 import { 
   LayoutDashboard, 
   Users, 
@@ -13,6 +14,7 @@ import {
 
 const MainLayout = () => {
   const location = useLocation();
+  const { user, logout } = useAuth();
 
   const navItems = [
     { name: 'Dashboard', path: '/', icon: <LayoutDashboard /> },
@@ -53,8 +55,25 @@ const MainLayout = () => {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', color: 'var(--text-muted)' }}>
             <Bell size={20} />
-            <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
-              A
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ textAlign: 'right' }}>
+                <div style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-main)' }}>
+                  {user?.name || 'HRMS User'}
+                </div>
+                <div style={{ fontSize: '0.75rem' }}>
+                  {user?.email || 'Authenticated session'}
+                </div>
+              </div>
+              <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', overflow: 'hidden' }}>
+                {user?.picture ? (
+                  <img src={user.picture} alt={user.name || 'User'} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                ) : (
+                  (user?.name || 'U').charAt(0)
+                )}
+              </div>
+              <button className="logout-button" onClick={logout}>
+                Logout
+              </button>
             </div>
           </div>
         </header>
